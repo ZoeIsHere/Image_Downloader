@@ -45,7 +45,7 @@ def is_luscious_host(url):
     return urlparse(url).scheme == "https" and (host == "luscious.net" or host.endswith(".luscious.net"))
 
 
-def download(session, url, dest):
+def fetch_file(session, url, dest):
     with session.get(url, stream=True, timeout=60) as r:
         r.raise_for_status()
         size = int(r.headers.get("Content-Length") or 0)
@@ -116,7 +116,7 @@ def download_album(album_url, cookies_path, output_dir, delay=0.5, log=print,
             if dest.exists():
                 skipped += 1; continue
             try:
-                download(s, url, dest)
+                fetch_file(s, url, dest)
                 ok += 1
                 log(f"  [{num}/{total}] {dest.name}")
             except Exception as e:
