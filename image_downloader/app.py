@@ -30,7 +30,7 @@ def gui():
     site_cb = ttk.Combobox(frm, textvariable=site_v, values=list(SITES), state="readonly")
     site_cb.grid(row=0, column=1, sticky="ew", padx=6)
 
-    ttk.Label(frm, text="Album URL").grid(row=1, column=0, sticky="w", pady=4)
+    ttk.Label(frm, text="URL").grid(row=1, column=0, sticky="w", pady=4)
     ttk.Entry(frm, textvariable=url_v).grid(row=1, column=1, sticky="ew", padx=6)
     hint = ttk.Label(frm, foreground="gray")
     hint.grid(row=2, column=1, sticky="w", padx=6)
@@ -89,7 +89,7 @@ def gui():
         site = SITES[site_v.get()]
         url, cookies, out = url_v.get().strip(), cookies_v.get().strip(), out_v.get().strip()
         if not site.is_valid_url(url):
-            return messagebox.showerror("Album URL", f"Paste a {site.NAME} URL, like\n{site.URL_HINT}")
+            return messagebox.showerror("URL", f"Paste a {site.NAME} URL, like\n{site.URL_HINT}")
         if site.NEEDS_COOKIES and not Path(cookies).is_file():
             return messagebox.showerror("cookies.txt", "Choose your cookies.txt file.")
         if not out:

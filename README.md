@@ -1,6 +1,6 @@
 # Image Downloader
 
-A small Windows/desktop app for downloading albums from supported sites. Pick a site, paste the album URL, choose where to save, and go.
+A small Windows/desktop app for downloading albums from supported sites. Pick a site, paste the album or gallery URL, choose where to save, and go.
 
 ## Supported sites
 
@@ -10,6 +10,7 @@ A small Windows/desktop app for downloading albums from supported sites. Pick a 
 | Site | Authentication |
 |------|----------------|
 | [Luscious](https://www.luscious.net) | `cookies.txt` required |
+| [DeviantArt](https://www.deviantart.com) | `cookies.txt` required |
 
 See [docs/supportedsites.md](docs/supportedsites.md) for full details on each site's capabilities and authentication.
 
@@ -21,7 +22,8 @@ See [docs/supportedsites.md](docs/supportedsites.md) for full details on each si
 ```
 pip install -r requirements.txt
 python main.py                      # opens the window
-python main.py Luscious ALBUM_URL cookies.txt -o downloads   # command line
+python main.py Luscious ALBUM_URL cookies.txt -o downloads
+python main.py DeviantArt GALLERY_URL cookies.txt -o downloads   # command line
 ```
 
 ## Adding a site

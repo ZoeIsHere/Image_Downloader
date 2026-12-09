@@ -7,12 +7,13 @@ from urllib.parse import urlparse
 
 import requests
 
+from .common import fetch_file, safe_name
+
 API = "https://members.luscious.net/graphql/nobatch/?operationName={}"
 ALBUM_RE = re.compile(
     r"^https?://(?:www\.|members\.)?luscious\.net"
     r"/(?:albums|pictures/c/[^/?#]+/album)/(?:[^/?#]*_)?(\d+)")
 ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".mp4", ".webm"}
-MAX_BYTES = 200 * 1024 * 1024  # skip anything bigger than 200 MB
 
 Q_ALBUM = """query AlbumGet($id: ID!) { album { get(id: $id) {
   ... on Album { id title number_of_pictures }
@@ -36,31 +37,9 @@ def gql(session, op, query, variables):
     return body["data"]
 
 
-def safe_name(s):
-    return re.sub(r'[^\w\- .]', "_", s).strip(" .")[:120] or "album"
-
-
 def is_luscious_host(url):
     host = urlparse(url).hostname or ""
     return urlparse(url).scheme == "https" and (host == "luscious.net" or host.endswith(".luscious.net"))
-
-
-def fetch_file(session, url, dest):
-    with session.get(url, stream=True, timeout=60) as r:
-        r.raise_for_status()
-        size = int(r.headers.get("Content-Length") or 0)
-        if size > MAX_BYTES:
-            raise RuntimeError(f"too large ({size} bytes)")
-        tmp = dest.with_suffix(dest.suffix + ".part")
-        written = 0
-        with open(tmp, "wb") as f:
-            for chunk in r.iter_content(65536):
-                written += len(chunk)
-                if written > MAX_BYTES:
-                    f.close(); tmp.unlink(missing_ok=True)
-                    raise RuntimeError("too large")
-                f.write(chunk)
-        tmp.replace(dest)  # only a finished file gets the real name
 
 
 def download_album(album_url, cookies_path, output_dir, delay=0.5, log=print,
