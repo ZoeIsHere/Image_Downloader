@@ -14,6 +14,7 @@ A small desktop app (Windows .exe, or Python) for downloading albums and galleri
 | [ImageFap](https://www.imagefap.com) | None (`cookies.txt` optional) |
 | [PornPics](https://www.pornpics.com) | None |
 | [35photo](https://35photo.pro) | None (`cookies.txt` optional, needed for 18+ photos) |
+| [4archive](https://4archive.org) | `cookies.txt` required (passes its Cloudflare check) |
 
 See [docs/supportedsites.md](docs/supportedsites.md) for each site's supported URLs, capabilities and authentication.
 
@@ -49,6 +50,7 @@ python main.py DeviantArt GALLERY_URL cookies.txt -o downloads
 python main.py ImageFap GALLERY_URL -o downloads
 python main.py PornPics GALLERY_URL -o downloads
 python main.py 35photo PORTFOLIO_URL -o downloads
+python main.py 4archive THREAD_OR_BOARD_URL cookies.txt -o downloads
 ```
 
 ## Adding a site
