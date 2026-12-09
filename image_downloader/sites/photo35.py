@@ -1,9 +1,10 @@
-"""35photo.pro: user portfolios, single photos/series, and tag listings.
+"""35photo.pro: user portfolios, single photos/series, tag listings, and genres.
 
 Supported URLs:
     https://35photo.pro/username/            (whole portfolio)
     https://35photo.pro/username/photo_123/  (or https://35photo.pro/photo_123/)
     https://35photo.pro/tags/name/
+    https://35photo.pro/genre_99/            (popular)  or  .../genre_99/new/  (newest)
 """
 import http.cookiejar
 import re
@@ -26,6 +27,7 @@ API = "https://api.35photo.pro/"
 _BASE = r"^https?://(?:[a-z0-9-]+\.)?35photo\.pro/"
 PHOTO_RE = re.compile(_BASE + r"(?:[^/?#]+/)?photo_(\d+)")
 TAG_RE = re.compile(_BASE + r"tags/([^/?#]+)")
+GENRE_RE = re.compile(_BASE + r"genre_(\d+)/?(new/?)?(?:[?#].*)?$")
 _RESERVED = r"(?!photo_|genre_|(?:genre|tags|rating|reg|search|pages|ps|items|photographers|show_block)\b)"
 USER_RE = re.compile(_BASE + _RESERVED + r"([A-Za-z0-9_.-]+)/?(?:[?#].*)?$")
 ID_RE = re.compile(r"/photo_(\d+)/")
@@ -37,7 +39,7 @@ MAX_PAGES = 2000                   # hard stop on runaway pagination
 
 def is_valid_url(url):
     url = url.strip()
-    return bool(PHOTO_RE.match(url) or TAG_RE.match(url) or USER_RE.match(url))
+    return bool(PHOTO_RE.match(url) or TAG_RE.match(url) or GENRE_RE.match(url) or USER_RE.match(url))
 
 
 def is_allowed_host(url):
@@ -104,12 +106,15 @@ def _user_ids(session, login):
             raise RuntimeError(f"Couldn't find user '{login}' (or they have no photos)")
         uid = info["user_id"]
 
-    last, seen = "999999999", set()
+    yield from _paginate(session, {"page": "photoUser", "user_id": uid}, "999999999", set())
+
+
+def _paginate(session, params, last, seen):
+    """The site's "load more" feed: each answer gives the ID to continue from."""
     for _ in range(MAX_PAGES):
         d = _json(_get(session, f"{ROOT}/show_block.php",
                        headers={"X-Requested-With": "XMLHttpRequest"},
-                       params={"type": "getNextPageData", "page": "photoUser",
-                               "user_id": uid, "lastId": last}))
+                       params={"type": "getNextPageData", **params, "lastId": last}))
         new = _new_ids(d.get("data"), seen)
         if not new:
             return
@@ -117,6 +122,19 @@ def _user_ids(session, login):
         last = d.get("lastId")
         if not last:
             return
+
+
+def _genre_ids(session, gid, new_only):
+    page = _get(session, f"{ROOT}/genre_{gid}/" + ("new/" if new_only else "")).text
+    # grid cards link with #actual; other links on the page (sidebar etc.) don't
+    ids = list(dict.fromkeys(re.findall(r"/photo_(\d+)/#actual", page)))
+    if not ids:
+        raise RuntimeError(f"Couldn't find any photos on genre {gid}")
+    seen = set(ids)
+    yield from ids
+    yield from _paginate(session, {"page": "genre", "community_id": gid,
+                                   "photo_rating": "0" if new_only else "50"},
+                         min(ids, key=int), seen)
 
 
 def _tag_ids(session, tag):
@@ -153,6 +171,8 @@ def list_files(session, url, log=print):
         ids = [m[1]]
     elif m := TAG_RE.match(url):
         ids = _tag_ids(session, m[1])
+    elif m := GENRE_RE.match(url):
+        ids = _genre_ids(session, m[1], bool(m[2]))
     else:
         ids = _user_ids(session, USER_RE.match(url)[1])
     for pid in ids:
