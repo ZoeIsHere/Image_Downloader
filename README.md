@@ -9,12 +9,13 @@ A small desktop app (Windows .exe, or Python) for downloading albums and galleri
 
 | Site | Authentication |
 |------|----------------|
-| [Luscious](https://www.luscious.net) | `cookies.txt` required |
-| [DeviantArt](https://www.deviantart.com) | `cookies.txt` required |
-| [ImageFap](https://www.imagefap.com) | None (`cookies.txt` optional) |
-| [PornPics](https://www.pornpics.com) | None |
 | [35photo](https://35photo.pro) | None (`cookies.txt` optional, needed for 18+ photos) |
 | [4archive](https://4archive.org) | `cookies.txt` required (passes its Cloudflare check) |
+| [4chan](https://boards.4chan.org) | None |
+| [DeviantArt](https://www.deviantart.com) | `cookies.txt` required |
+| [ImageFap](https://www.imagefap.com) | None (`cookies.txt` optional) |
+| [Luscious](https://www.luscious.net) | `cookies.txt` required |
+| [PornPics](https://www.pornpics.com) | None |
 
 See [docs/supportedsites.md](docs/supportedsites.md) for each site's supported URLs, capabilities and authentication.
 
@@ -45,12 +46,13 @@ Command line:
 ```
 python main.py SITE URL [cookies.txt] [-o OUTPUT_DIR] [--delay SECONDS]
 
-python main.py Luscious ALBUM_URL cookies.txt -o downloads
-python main.py DeviantArt GALLERY_URL cookies.txt -o downloads
-python main.py ImageFap GALLERY_URL -o downloads
-python main.py PornPics GALLERY_URL -o downloads
 python main.py 35photo PORTFOLIO_URL -o downloads
 python main.py 4archive THREAD_OR_BOARD_URL cookies.txt -o downloads
+python main.py 4chan THREAD_OR_BOARD_URL -o downloads
+python main.py DeviantArt GALLERY_URL cookies.txt -o downloads
+python main.py ImageFap GALLERY_URL -o downloads
+python main.py Luscious ALBUM_URL cookies.txt -o downloads
+python main.py PornPics GALLERY_URL -o downloads
 ```
 
 ## Adding a site

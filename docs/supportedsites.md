@@ -5,23 +5,25 @@
 
 | Site | URL | Capabilities | Authentication |
 |------|-----|--------------|----------------|
-| Luscious | https://www.luscious.net | Full album download (images, GIFs and videos); keeps album order; skips files already downloaded, so a stopped download can be resumed | `cookies.txt` required (Netscape format, exported from your logged-in browser) |
-| DeviantArt | https://www.deviantart.com | Whole gallery, a gallery folder, scraps, favourites (or a favourites folder) or a single deviation; images, GIFs and videos at the best quality available; skips files already downloaded; waits and retries when rate limited. Text-only posts (journals, literature) are skipped | `cookies.txt` required (Netscape format, exported from your logged-in browser) |
-| ImageFap | https://www.imagefap.com | A whole gallery or a single photo; full-size images; skips files already downloaded. Downloads run slower (at least 1 second per file) because ImageFap shows a human check to fast clients | None for public galleries. `cookies.txt` is optional: if ImageFap shows a human check, pass it in your browser, export fresh cookies and select the file |
-| PornPics | https://www.pornpics.com | A whole gallery (language-prefixed URLs such as `/de/galleries/...` also work); full-size images; skips files already downloaded | None (public galleries) |
 | 35photo | https://35photo.pro | A photographer's whole portfolio, a single photo or series, all photos under a tag, or a whole genre (popular or newest, which can be very large); full-size images; series photos are saved individually; skips files already downloaded. Photos are named with their photo ID, so re-running a portfolio only downloads new uploads | None for regular photos. `cookies.txt` is optional but required for 18+ photos: use cookies from an account with the adult filter turned off, otherwise those photos are skipped and noted in the log |
 | 4archive | https://4archive.org | A single thread, or a whole board (newest page first, or starting from a page number); images and WebM/MP4 videos; files are named by board, thread, post number and original filename; skips files already downloaded. Old images hosted on 4chan are often gone and will show as failed | `cookies.txt` required: 4archive sits behind a Cloudflare "verify you are human" check (see below) |
+| 4chan | https://boards.4chan.org | A single thread, all live threads on a board, or a board's archive (newest first); images, GIFs, WebM/MP4 videos and PDFs; files are named by board, thread, post number and original filename; skips files already downloaded. Uses 4chan's public read-only API, limited to one request per second, so whole boards are slow. Pruned or deleted threads and files are skipped | None |
+| DeviantArt | https://www.deviantart.com | Whole gallery, a gallery folder, scraps, favourites (or a favourites folder) or a single deviation; images, GIFs and videos at the best quality available; skips files already downloaded; waits and retries when rate limited. Text-only posts (journals, literature) are skipped | `cookies.txt` required (Netscape format, exported from your logged-in browser) |
+| ImageFap | https://www.imagefap.com | A whole gallery or a single photo; full-size images; skips files already downloaded. Downloads run slower (at least 1 second per file) because ImageFap shows a human check to fast clients | None for public galleries. `cookies.txt` is optional: if ImageFap shows a human check, pass it in your browser, export fresh cookies and select the file |
+| Luscious | https://www.luscious.net | Full album download (images, GIFs and videos); keeps album order; skips files already downloaded, so a stopped download can be resumed | `cookies.txt` required (Netscape format, exported from your logged-in browser) |
+| PornPics | https://www.pornpics.com | A whole gallery (language-prefixed URLs such as `/de/galleries/...` also work); full-size images; skips files already downloaded | None (public galleries) |
 
 ## Supported URL formats
 
 | Site | Examples |
 |------|----------|
-| Luscious | `https://www.luscious.net/albums/title_12345/` |
-| DeviantArt | `https://www.deviantart.com/USER` (whole gallery)<br>`https://www.deviantart.com/USER/gallery/all`<br>`https://www.deviantart.com/USER/gallery/12345678/folder-name`<br>`https://www.deviantart.com/USER/gallery/scraps`<br>`https://www.deviantart.com/USER/favourites`<br>`https://www.deviantart.com/USER/art/title-123456789` |
-| ImageFap | `https://www.imagefap.com/gallery/12345678` (also `/pictures/12345678/...`)<br>`https://www.imagefap.com/photo/123456789/` |
-| PornPics | `https://www.pornpics.com/galleries/title-12345678/` |
 | 35photo | `https://35photo.pro/username/` (whole portfolio)<br>`https://35photo.pro/username/photo_123/` (single photo or series)<br>`https://35photo.pro/tags/name/`<br>`https://35photo.pro/genre_99/` (popular) or `https://35photo.pro/genre_99/new/` (newest) |
 | 4archive | `https://4archive.org/board/g/thread/12345678` (one thread)<br>`https://4archive.org/board/g/` (whole board)<br>`https://4archive.org/board/g/3` (board, starting from page 3) |
+| 4chan | `https://boards.4chan.org/g/thread/12345678` (one thread)<br>`https://boards.4chan.org/g/` (live threads on a board)<br>`https://boards.4chan.org/g/archive` (a board's archive) |
+| DeviantArt | `https://www.deviantart.com/USER` (whole gallery)<br>`https://www.deviantart.com/USER/gallery/all`<br>`https://www.deviantart.com/USER/gallery/12345678/folder-name`<br>`https://www.deviantart.com/USER/gallery/scraps`<br>`https://www.deviantart.com/USER/favourites`<br>`https://www.deviantart.com/USER/art/title-123456789` |
+| ImageFap | `https://www.imagefap.com/gallery/12345678` (also `/pictures/12345678/...`)<br>`https://www.imagefap.com/photo/123456789/` |
+| Luscious | `https://www.luscious.net/albums/title_12345/` |
+| PornPics | `https://www.pornpics.com/galleries/title-12345678/` |
 
 ## Authentication
 
