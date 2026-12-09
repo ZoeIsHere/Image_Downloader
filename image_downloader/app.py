@@ -69,8 +69,10 @@ def gui():
     def on_site(*_):
         site = SITES[site_v.get()]
         hint.config(text=f"e.g. {site.URL_HINT}")
+        uses_cookies = site.NEEDS_COOKIES or getattr(site, "COOKIES_OPTIONAL", False)
+        cookies_lbl.config(text="cookies.txt" if site.NEEDS_COOKIES else "cookies.txt (optional)")
         for w in (cookies_lbl, cookies_entry, cookies_btn):
-            (w.grid if site.NEEDS_COOKIES else w.grid_remove)()
+            (w.grid if uses_cookies else w.grid_remove)()
 
     site_cb.bind("<<ComboboxSelected>>", on_site)
     on_site()
@@ -90,8 +92,10 @@ def gui():
         url, cookies, out = url_v.get().strip(), cookies_v.get().strip(), out_v.get().strip()
         if not site.is_valid_url(url):
             return messagebox.showerror("URL", f"Paste a {site.NAME} URL, like\n{site.URL_HINT}")
-        if site.NEEDS_COOKIES and not Path(cookies).is_file():
+        if (site.NEEDS_COOKIES or cookies) and not Path(cookies).is_file():
             return messagebox.showerror("cookies.txt", "Choose your cookies.txt file.")
+        if not site.NEEDS_COOKIES and not getattr(site, "COOKIES_OPTIONAL", False):
+            cookies = ""
         if not out:
             return messagebox.showerror("Save to", "Choose a folder to save into.")
         stop.clear()

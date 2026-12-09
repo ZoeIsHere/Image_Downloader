@@ -2,6 +2,6 @@
 NAME, URL_HINT, NEEDS_COOKIES, is_valid_url(url) and
 download(url, cookies_path, output_dir, delay, log, progress, stop),
 then add it to SITES below."""
-from . import deviantart, luscious
+from . import deviantart, imagefap, luscious
 
-SITES = {m.NAME: m for m in (luscious, deviantart)}
+SITES = {m.NAME: m for m in (luscious, deviantart, imagefap)}

@@ -11,6 +11,7 @@ A small Windows/desktop app for downloading albums from supported sites. Pick a 
 |------|----------------|
 | [Luscious](https://www.luscious.net) | `cookies.txt` required |
 | [DeviantArt](https://www.deviantart.com) | `cookies.txt` required |
+| [ImageFap](https://www.imagefap.com) | None (`cookies.txt` optional) |
 
 See [docs/supportedsites.md](docs/supportedsites.md) for full details on each site's capabilities and authentication.
 
