@@ -7,7 +7,7 @@ body:
     id: site
     attributes:
       label: Site
-      options: [Luscious, DeviantArt, ImageFap, PornPics, Other / not site-specific]
+      options: [Luscious, DeviantArt, ImageFap, PornPics, 35photo, Other / not site-specific]
     validations:
       required: true
   - type: input
