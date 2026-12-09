@@ -2,7 +2,16 @@
 
 A small Windows/desktop app for downloading albums from supported sites. Pick a site, paste the album URL, choose where to save, and go.
 
-**Supported sites:** Luscious (needs a `cookies.txt` exported from your logged-in browser, Netscape format).
+## Supported sites
+
+> [!WARNING]
+> Some supported sites may contain **NSFW (adult) content**. Use only if you are of legal age in your region.
+
+| Site | Authentication |
+|------|----------------|
+| [Luscious](https://www.luscious.net) | `cookies.txt` required |
+
+See [docs/supportedsites.md](docs/supportedsites.md) for full details on each site's capabilities and authentication.
 
 ## Get the .exe
 - Latest build: **Actions** tab → latest "Build Windows exe" run → download the `ImageDownloader-windows` artifact.
