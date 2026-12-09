@@ -1,0 +1,47 @@
+name: Bug report
+description: Something isn't working
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [Luscious, DeviantArt, ImageFap, PornPics, Other / not site-specific]
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL you tried
+      description: Remove anything private (usernames in private links, tokens).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or error message
+      description: Copy the text from the app's log box.
+      render: text
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you running it?
+      options: [Windows .exe, Python from source]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "e.g. v1.0.0, or the Actions run date"
+  - type: markdown
+    attributes:
+      value: "**Never paste your cookies or cookies.txt contents into an issue.**"

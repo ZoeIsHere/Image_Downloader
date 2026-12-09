@@ -1,0 +1,42 @@
+name: Site request
+description: Ask for a new site to be supported
+title: "[Site request] "
+labels: ["site request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Please check [supported sites](../blob/main/docs/supportedsites.md) first.
+        Only request sites for content people are allowed to download. Some sites may contain NSFW content.
+  - type: input
+    id: site
+    attributes:
+      label: Site name and address
+      placeholder: "ExampleSite - https://www.example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: urls
+    attributes:
+      label: Example URLs
+      description: One or more links of the kind you want to download (album, gallery, single image, user page...).
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Do you need to be logged in to see the content?
+      options:
+        - "No, it's public"
+        - "Yes, login required"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Rate limits, human checks, file types (images, GIFs, videos), etc.
+  - type: markdown
+    attributes:
+      value: "**Never paste your cookies or cookies.txt contents into an issue.**"
